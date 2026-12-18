@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#112b24">
+  <title>Mehmonxona boshqaruvi</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./demo.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar" aria-label="Asosiy navigatsiya">
+    <a class="brand" href="#boshqaruv">
+      <span class="brand-mark" aria-hidden="true"><i class="icon icon-door"></i></span>
+      <span>Mehmonxona<small>Resepshn paneli</small></span>
+    </a>
+    <nav>
+      <a class="nav-link is-current" href="#boshqaruv" aria-current="location"><i class="icon icon-grid" aria-hidden="true"></i> Boshqaruv</a>
+      <a class="nav-link" href="#xonalar"><i class="icon icon-door" aria-hidden="true"></i> Xonalar</a>
+    </nav>
+    <div class="sidebar-footer"><span class="online-dot" id="connection-dot"></span><span id="connection">Ulanmoqda…</span></div>
+  </aside>
+
+  <main id="boshqaruv" tabindex="-1">
+    <header class="topbar">
+      <div class="location"><i class="icon icon-grid" aria-hidden="true"></i> <span>Resepshn</span><span aria-hidden="true">/</span><strong>Boshqaruv</strong></div>
+      <div class="topbar-actions">
+        <time id="today"></time>
+        <button class="topbar-toggle" id="snow-toggle" type="button" aria-pressed="true" aria-label="Qor effekti"><span aria-hidden="true">❄</span> Qor</button>
+        <button class="topbar-toggle" id="music-toggle" type="button" aria-pressed="false"><span aria-hidden="true">♪</span> Musiqa</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <section class="hero" aria-labelledby="title">
+        <div class="hero-copy">
+          <h1 id="title">Mehmonxona<br><em>boshqaruvi</em></h1>
+          <p>Demo rejimi. Bronlarni sinab ko‘ring va bir kechalik daromadni kuzating.</p>
+          <button class="button hero-button" id="new-booking" disabled><span aria-hidden="true">＋</span> Yangi bron</button>
+        </div>
+      </section>
+
+      <section class="metrics" aria-label="Mehmonxona ko‘rsatkichlari">
+        <article class="metric">
+          <span class="metric-mark cranberry"><i class="icon icon-door" aria-hidden="true"></i></span>
+          <div class="metric-copy"><h2>Jami xonalar</h2><p><strong id="total">–</strong><span id="available-summary"></span></p></div>
+        </article>
+        <article class="metric occupancy">
+          <span class="metric-mark green"><i class="icon icon-bars" aria-hidden="true"></i></span>
+          <div class="metric-copy"><h2>Band xonalar</h2><p><strong id="occupied">–</strong><span id="capacity"></span></p></div>
+          <div class="segments" id="segments" aria-hidden="true"></div>
+        </article>
+        <article class="metric">
+          <span class="metric-mark amber"><i class="icon icon-wallet" aria-hidden="true"></i></span>
+          <div class="metric-copy"><h2>Bir kecha daromadi</h2><p><strong id="revenue">–</strong><span>so‘m</span></p></div>
+        </article>
+      </section>
+
+      <section id="xonalar" aria-labelledby="rooms-title">
+        <div class="section-head">
+          <div><h2 id="rooms-title">Xonalar</h2><p id="room-count" aria-live="polite">Xonalar yuklanmoqda…</p></div>
+          <div class="filters" role="group" aria-label="Xona holati">
+            <button data-filter="all" aria-pressed="true">Barchasi</button>
+            <button data-filter="free" aria-pressed="false">Bo‘sh</button>
+            <button data-filter="occupied" aria-pressed="false">Band</button>
+          </div>
+        </div>
+        <div class="rooms" id="rooms" aria-busy="true"></div>
+        <div class="empty" id="empty" hidden>
+          <strong id="empty-title"></strong>
+          <button class="button secondary" id="reset-filter">Barcha xonalarni ko‘rish</button>
+        </div>
+        <div class="empty" id="load-error" hidden>
+          <strong>Demo yuklanmadi.</strong>
+          <button class="button secondary" id="retry">Qayta urinish</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <template id="room-template">
+    <article class="room">
+      <div class="room-top">
+        <span class="room-icon"><i class="icon icon-door" aria-hidden="true"></i></span>
+        <span class="room-status"></span>
+      </div>
+      <div class="room-name"><h3></h3><span class="room-type"></span></div>
+      <p class="room-guest" hidden></p>
+      <div class="room-bottom">
+        <p class="room-rate"><strong></strong><small>so‘m / kecha</small></p>
+        <button class="button room-button"></button>
+      </div>
+    </article>
+  </template>
+
+  <dialog id="action-dialog" aria-labelledby="dialog-title">
+    <form id="action-form">
+      <div class="dialog-head">
+        <span class="metric-mark cranberry"><i class="icon icon-door" aria-hidden="true"></i></span>
+        <button class="close-button" id="dismiss" type="button" aria-label="Yopish">×</button>
+      </div>
+      <h2 id="dialog-title"></h2>
+      <p class="dialog-description" id="dialog-description"></p>
+      <div class="field" id="room-field">
+        <label for="room-select">Xona</label>
+        <select id="room-select"></select>
+      </div>
+      <div class="field" id="guest-field">
+        <label for="guest">Mehmon ismi</label>
+        <input id="guest" name="guest" placeholder="Sinov uchun ism" maxlength="80" autocomplete="off">
+      </div>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="button secondary" id="cancel" type="button">Bekor qilish</button>
+        <button class="button primary" id="submit-action" type="submit"></button>
+      </div>
+    </form>
+  </dialog>
+  <div class="snowfall" id="snowfall" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <audio id="holiday-music" src="./jingle-bells.mp3" autoplay loop preload="metadata"></audio>
+</body>
+</html>
